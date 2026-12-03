@@ -6,7 +6,7 @@ Desktop aplikacija za praćenje ličnih finansija (Java Swing + MongoDB), projek
 1. Instalirati JDK 17 ili noviji, IntelliJ IDEA i MongoDB Community Server.
 2. Pokrenuti MongoDB na `mongodb://localhost:27017`.
 3. U IntelliJ-u: **File > Open** i odabrati folder projekta (`pom.xml`). Maven sam preuzima `mongodb-driver-sync 4.11.0`.
-4. U Settings provjeriti: GUI Designer generiše "Binary class files", a Maven build nije delegiran na Maven (forma se prevodi IntelliJ builderom).
+4. Raspored iz forme je zapisan i u metodi `$$$setupUI$$$` (biblioteka `forms_rt`), pa nisu potrebna dodatna podešavanja.
 5. Pokrenuti klasu `financeapp.Main`.
 
 Baza `financeTrackerDB` i kolekcija `transactions` kreiraju se automatski pri prvom unosu.

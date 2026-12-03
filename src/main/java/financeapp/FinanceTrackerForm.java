@@ -1,7 +1,12 @@
 package financeapp;
 
+import com.intellij.uiDesigner.core.GridConstraints;
+import com.intellij.uiDesigner.core.GridLayoutManager;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Dimension;
+import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -30,6 +35,55 @@ public class FinanceTrackerForm {
 
     private final TransactionManager manager = new TransactionManager();
     private List<Transaction> transactions = new ArrayList<>();
+
+    {
+        $$$setupUI$$$();
+    }
+
+    /** Raspored iz FinanceTrackerForm.form, zapisan kao Java kod. */
+    private void $$$setupUI$$$() {
+        mainPanel = new JPanel(new GridLayoutManager(7, 2, new Insets(12, 12, 12, 12), 8, 8));
+        String[] labels = {"Vrsta:", "Kategorija:", "Iznos (KM):", "Opis:"};
+        typeCombo = new JComboBox<>();
+        categoryCombo = new JComboBox<>();
+        amountField = new JTextField();
+        descriptionField = new JTextField();
+        JComponent[] inputs = {typeCombo, categoryCombo, amountField, descriptionField};
+        for (int i = 0; i < inputs.length; i++) {
+            mainPanel.add(new JLabel(labels[i]), cell(i, 0, 1, 0, 0, 0));
+            mainPanel.add(inputs[i], cell(i, 1, 1, 1, 6, 0));
+        }
+
+        JPanel buttons = new JPanel(new GridLayoutManager(1, 4, new Insets(0, 0, 0, 0), 8, 8));
+        addButton = new JButton("Dodaj");
+        updateButton = new JButton("Ažuriraj");
+        deleteButton = new JButton("Briši");
+        exportButton = new JButton("Export");
+        JButton[] all = {addButton, updateButton, deleteButton, exportButton};
+        for (int i = 0; i < all.length; i++) {
+            buttons.add(all[i], cell(0, i, 1, 1, 3, 0));
+        }
+        mainPanel.add(buttons, new GridConstraints(4, 0, 1, 2, GridConstraints.ANCHOR_EAST,
+                GridConstraints.FILL_NONE, 3, 3, null, null, null));
+
+        transactionTable = new JTable();
+        mainPanel.add(new JScrollPane(transactionTable), cell(5, 0, 2, 3, 7, 7));
+
+        JPanel summary = new JPanel(new GridLayoutManager(1, 3, new Insets(0, 0, 0, 0), 8, 8));
+        incomeLabel = new JLabel();
+        expenseLabel = new JLabel();
+        balanceLabel = new JLabel();
+        JLabel[] totals = {incomeLabel, expenseLabel, balanceLabel};
+        for (int i = 0; i < totals.length; i++) {
+            summary.add(totals[i], cell(0, i, 1, 0, 6, 0));
+        }
+        mainPanel.add(summary, cell(6, 0, 2, 3, 3, 3));
+    }
+
+    private static GridConstraints cell(int row, int column, int span, int fill, int hPolicy, int vPolicy) {
+        return new GridConstraints(row, column, 1, span, GridConstraints.ANCHOR_WEST,
+                fill, hPolicy, vPolicy, (Dimension) null, null, null);
+    }
 
     public FinanceTrackerForm() {
         typeCombo.setModel(new DefaultComboBoxModel<>(new String[]{Transaction.INCOME, Transaction.EXPENSE}));
