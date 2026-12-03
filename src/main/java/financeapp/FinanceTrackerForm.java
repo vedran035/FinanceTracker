@@ -2,65 +2,41 @@ package financeapp;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /** Glavni prozor aplikacije. */
 public class FinanceTrackerForm {
-    private final JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
-    private final JComboBox<String> typeCombo = new JComboBox<>(new String[]{Transaction.INCOME, Transaction.EXPENSE});
-    private final JComboBox<String> categoryCombo = new JComboBox<>(Transaction.CATEGORIES);
-    private final JTextField amountField = new JTextField();
-    private final JTextField descriptionField = new JTextField();
-    private final JButton addButton = new JButton("Dodaj");
-    private final JButton updateButton = new JButton("Ažuriraj");
-    private final JButton deleteButton = new JButton("Briši");
-    private final JButton exportButton = new JButton("Export");
+    // Komponente kreira IntelliJ GUI Designer (FinanceTrackerForm.form)
+    private JPanel mainPanel;
+    private JComboBox<String> typeCombo;
+    private JComboBox<String> categoryCombo;
+    private JTextField amountField;
+    private JTextField descriptionField;
+    private JButton addButton;
+    private JButton updateButton;
+    private JButton deleteButton;
+    private JButton exportButton;
+    private JTable transactionTable;
+    private JLabel incomeLabel;
+    private JLabel expenseLabel;
+    private JLabel balanceLabel;
+
     private final DefaultTableModel model = new DefaultTableModel(new String[]{"Vrsta", "Kategorija", "Iznos", "Opis"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) { return false; }
     };
-    private final JTable transactionTable = new JTable(model);
-    private final JLabel incomeLabel = new JLabel();
-    private final JLabel expenseLabel = new JLabel();
-    private final JLabel balanceLabel = new JLabel();
-    private final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
     private final TransactionManager manager = new TransactionManager();
     private List<Transaction> transactions = new ArrayList<>();
 
     public FinanceTrackerForm() {
-        JPanel form = new JPanel(new GridLayout(4, 2, 8, 8));
-        form.add(new JLabel("Vrsta:"));
-        form.add(typeCombo);
-        form.add(new JLabel("Kategorija:"));
-        form.add(categoryCombo);
-        form.add(new JLabel("Iznos (KM):"));
-        form.add(amountField);
-        form.add(new JLabel("Opis:"));
-        form.add(descriptionField);
-
-        buttons.add(addButton);
-        buttons.add(updateButton);
-        buttons.add(deleteButton);
-        buttons.add(exportButton);
-        JPanel top = new JPanel(new BorderLayout(0, 8));
-        top.add(form, BorderLayout.CENTER);
-        top.add(buttons, BorderLayout.SOUTH);
-
-        JPanel summary = new JPanel(new GridLayout(1, 3));
-        summary.add(incomeLabel);
-        summary.add(expenseLabel);
-        summary.add(balanceLabel);
-
+        typeCombo.setModel(new DefaultComboBoxModel<>(new String[]{Transaction.INCOME, Transaction.EXPENSE}));
+        categoryCombo.setModel(new DefaultComboBoxModel<>(Transaction.CATEGORIES));
+        transactionTable.setModel(model);
         transactionTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         transactionTable.setRowHeight(24);
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        mainPanel.add(top, BorderLayout.NORTH);
-        mainPanel.add(new JScrollPane(transactionTable), BorderLayout.CENTER);
-        mainPanel.add(summary, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> add());
         updateButton.addActionListener(e -> update());
