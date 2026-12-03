@@ -18,6 +18,10 @@ public class TransactionManager {
         collection.insertOne(t.toDocument());
     }
 
+    public void updateTransaction(Transaction t) {
+        collection.replaceOne(Filters.eq("_id", t.getId()), t.toDocument());
+    }
+
     public List<Transaction> getAllTransactions() {
         List<Transaction> list = new ArrayList<>();
         for (Document d : collection.find()) {

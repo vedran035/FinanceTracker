@@ -15,6 +15,7 @@ public class FinanceTrackerForm {
     private final JTextField amountField = new JTextField();
     private final JTextField descriptionField = new JTextField();
     private final JButton addButton = new JButton("Dodaj");
+    private final JButton updateButton = new JButton("Ažuriraj");
     private final DefaultTableModel model = new DefaultTableModel(new String[]{"Vrsta", "Kategorija", "Iznos", "Opis"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) { return false; }
@@ -40,6 +41,7 @@ public class FinanceTrackerForm {
         form.add(descriptionField);
 
         buttons.add(addButton);
+        buttons.add(updateButton);
         JPanel top = new JPanel(new BorderLayout(0, 8));
         top.add(form, BorderLayout.CENTER);
         top.add(buttons, BorderLayout.SOUTH);
@@ -57,6 +59,36 @@ public class FinanceTrackerForm {
         mainPanel.add(summary, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> add());
+        updateButton.addActionListener(e -> update());
+        transactionTable.getSelectionModel().addListSelectionListener(e -> loadSelected());
+        refresh();
+    }
+
+    /** Učitava odabrani red u polja za unos. */
+    private void loadSelected() {
+        Transaction t = selected();
+        if (t == null) return;
+        typeCombo.setSelectedItem(t.getType());
+        categoryCombo.setSelectedItem(t.getCategory());
+        amountField.setText(money(t.getAmount()));
+        descriptionField.setText(t.getDescription());
+    }
+
+    private Transaction selected() {
+        int row = transactionTable.getSelectedRow();
+        return row < 0 ? null : transactions.get(row);
+    }
+
+    private void update() {
+        Transaction old = selected();
+        if (old == null) {
+            message("Prvo odaberite transakciju u tabeli.");
+            return;
+        }
+        Transaction t = readForm(old.getId());
+        if (t == null) return;
+        manager.updateTransaction(t);
+        clearForm();
         refresh();
     }
 
