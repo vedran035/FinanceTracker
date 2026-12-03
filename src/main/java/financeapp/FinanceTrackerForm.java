@@ -17,6 +17,7 @@ public class FinanceTrackerForm {
     private final JButton addButton = new JButton("Dodaj");
     private final JButton updateButton = new JButton("Ažuriraj");
     private final JButton deleteButton = new JButton("Briši");
+    private final JButton exportButton = new JButton("Export");
     private final DefaultTableModel model = new DefaultTableModel(new String[]{"Vrsta", "Kategorija", "Iznos", "Opis"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) { return false; }
@@ -44,6 +45,7 @@ public class FinanceTrackerForm {
         buttons.add(addButton);
         buttons.add(updateButton);
         buttons.add(deleteButton);
+        buttons.add(exportButton);
         JPanel top = new JPanel(new BorderLayout(0, 8));
         top.add(form, BorderLayout.CENTER);
         top.add(buttons, BorderLayout.SOUTH);
@@ -63,6 +65,7 @@ public class FinanceTrackerForm {
         addButton.addActionListener(e -> add());
         updateButton.addActionListener(e -> update());
         deleteButton.addActionListener(e -> delete());
+        exportButton.addActionListener(e -> export());
         transactionTable.getSelectionModel().addListSelectionListener(e -> loadSelected());
         refresh();
     }
@@ -80,6 +83,18 @@ public class FinanceTrackerForm {
     private Transaction selected() {
         int row = transactionTable.getSelectedRow();
         return row < 0 ? null : transactions.get(row);
+    }
+
+    private void export() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setSelectedFile(new java.io.File("izvjestaj.txt"));
+        if (chooser.showSaveDialog(mainPanel) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            ReportExporter.export(transactions, chooser.getSelectedFile().toPath());
+            message("Izvještaj je snimljen.");
+        } catch (java.io.IOException ex) {
+            message("Greška pri snimanju: " + ex.getMessage());
+        }
     }
 
     private void delete() {
