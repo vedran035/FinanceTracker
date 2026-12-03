@@ -16,6 +16,7 @@ public class FinanceTrackerForm {
     private final JTextField descriptionField = new JTextField();
     private final JButton addButton = new JButton("Dodaj");
     private final JButton updateButton = new JButton("Ažuriraj");
+    private final JButton deleteButton = new JButton("Briši");
     private final DefaultTableModel model = new DefaultTableModel(new String[]{"Vrsta", "Kategorija", "Iznos", "Opis"}, 0) {
         @Override
         public boolean isCellEditable(int row, int column) { return false; }
@@ -42,6 +43,7 @@ public class FinanceTrackerForm {
 
         buttons.add(addButton);
         buttons.add(updateButton);
+        buttons.add(deleteButton);
         JPanel top = new JPanel(new BorderLayout(0, 8));
         top.add(form, BorderLayout.CENTER);
         top.add(buttons, BorderLayout.SOUTH);
@@ -60,6 +62,7 @@ public class FinanceTrackerForm {
 
         addButton.addActionListener(e -> add());
         updateButton.addActionListener(e -> update());
+        deleteButton.addActionListener(e -> delete());
         transactionTable.getSelectionModel().addListSelectionListener(e -> loadSelected());
         refresh();
     }
@@ -77,6 +80,21 @@ public class FinanceTrackerForm {
     private Transaction selected() {
         int row = transactionTable.getSelectedRow();
         return row < 0 ? null : transactions.get(row);
+    }
+
+    private void delete() {
+        Transaction t = selected();
+        if (t == null) {
+            message("Prvo odaberite transakciju u tabeli.");
+            return;
+        }
+        int answer = JOptionPane.showConfirmDialog(mainPanel,
+                "Jeste li sigurni da želite izbrisati ovu transakciju?",
+                "Potvrda brisanja", JOptionPane.YES_NO_OPTION);
+        if (answer != JOptionPane.YES_OPTION) return;
+        manager.deleteTransaction(t);
+        clearForm();
+        refresh();
     }
 
     private void update() {

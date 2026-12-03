@@ -22,6 +22,10 @@ public class TransactionManager {
         collection.replaceOne(Filters.eq("_id", t.getId()), t.toDocument());
     }
 
+    public void deleteTransaction(Transaction t) {
+        collection.deleteOne(Filters.eq("_id", t.getId()));
+    }
+
     public List<Transaction> getAllTransactions() {
         List<Transaction> list = new ArrayList<>();
         for (Document d : collection.find()) {
