@@ -6,7 +6,7 @@ import com.mongodb.client.MongoDatabase;
 
 /** Jedna zajednička veza prema bazi (Singleton). */
 public class MongoDBConnection {
-    private static final String URI = System.getProperty("mongo.uri", "mongodb://localhost:27028");
+    private static final String URI = System.getProperty("mongo.uri", "mongodb://localhost:27017");
     private static final String DB_NAME = "financeTrackerDB";
     private static MongoClient client;
 
