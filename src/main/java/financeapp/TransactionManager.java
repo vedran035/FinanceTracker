@@ -28,7 +28,7 @@ public class TransactionManager {
 
     public List<Transaction> getAllTransactions() {
         List<Transaction> list = new ArrayList<>();
-        for (Document d : collection.find()) {
+        for (Document d : collection.filter()) {
             list.add(Transaction.fromDocument(d));
         }
         return list;
